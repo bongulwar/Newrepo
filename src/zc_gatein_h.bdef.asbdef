@@ -1,0 +1,38 @@
+projection;
+strict ( 1 );
+use draft;
+use side effects;
+define behavior for ZC_GATEIN_H //alias <alias_name>
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action GeneratePdf;
+
+  use association _gatein_i { create; with draft; }
+  use association _gatein_file { create; with draft; }
+}
+
+define behavior for ZC_GATEIN_I //alias <alias_name>
+{
+  use update;
+  use delete;
+
+  use association _gatein_h { with draft; }
+}
+
+define behavior for zc_gatein_file
+{
+
+use update;
+use delete;
+use association _gatein_h { with draft; }
+
+}

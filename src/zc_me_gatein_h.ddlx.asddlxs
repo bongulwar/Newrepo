@@ -1,0 +1,129 @@
+@Metadata.layer: #CORE
+@UI: {
+headerInfo: {
+   typeName:       'Gate IN',
+   typeNamePlural: 'Gate IN details',
+   title: {
+     type:   #STANDARD,
+     value:  'Lifnr'
+   } , description :{ value: 'GateNo' } },
+    presentationVariant: [{
+        sortOrder: [{
+            by: 'GateNo',
+            direction: #DESC
+        }],
+        visualizations: [{
+            type: #AS_LINEITEM
+        }]
+    }]
+}
+
+@Search.searchable: true
+annotate entity ZC_GATEIN_H with
+{
+  @UI.facet: [
+
+    { id: 'GATE_IN',
+    purpose: #STANDARD,
+    label: 'Gate IN Details',
+    type: #IDENTIFICATION_REFERENCE,
+    position: 10 },
+
+    {  id: 'GATEIN_ITEMDETAILS',
+     purpose: #STANDARD,
+     label: 'Gate IN Item Details',
+     type: #LINEITEM_REFERENCE,
+     position: 20 , targetElement: '_gatein_i' },
+     
+    {  id: 'GATEIN_FILE',
+     purpose: #STANDARD,
+     label: 'Attachments',
+     type: #LINEITEM_REFERENCE,
+     position: 30 , targetElement: '_gatein_file' } 
+     ]
+    
+  @UI: { lineItem: [{ position: 10,label: 'Gate Number', importance: #HIGH }],
+  identification: [{ position: 10, label: 'Gate Number' },
+  { type: #FOR_ACTION, dataAction: 'GeneratePdf', label: 'Generate PDF' }
+  ]
+  //   fieldGroup:     [ { qualifier: 'Fieldgroup1',
+  //                             position: 10 } ]
+  }
+  @Search.defaultSearchElement: true
+  GateNo;
+  @UI: { lineItem: [{ position: 20,label: 'Type', importance: #HIGH }],
+  identification: [{ position: 20, label: 'Type' }] }
+  Type;
+  @UI: { lineItem: [{ position: 30,label: 'PO No/GO No', importance: #HIGH }],
+  identification: [{ position: 30, label: 'PO No/GO No' }] }
+  RefNo;
+  @UI: { lineItem: [{ position: 40,label: 'Invoice No/DC', importance: #HIGH }],
+  identification: [{ position: 40, label: 'Invoice No/DC' }] }
+  InvNo;
+  @UI: { lineItem: [{ position: 50,label: 'Invlice Value', importance: #HIGH }],
+  identification: [{ position: 50, label: 'Invoice Value' }] }
+  InvValue;
+  @UI: { lineItem: [{ position: 60,label: 'Vendor', importance: #HIGH }],
+  identification: [{ position: 60, label: 'Vendor' }] }
+  Lifnr;
+  @UI: { lineItem: [{ position: 70,label: 'Vendor Name', importance: #HIGH }],
+  identification: [{ position: 70, label: 'Vendor Name' }] }
+  Name1;
+  @UI: { lineItem: [{ position: 80,label: 'Company Code', importance: #HIGH }],
+  identification: [{ position: 80, label: 'Company Code' }] }
+  @Consumption.valueHelpDefinition: [{
+      entity: {
+          name: 'I_CompanyCodeVH',
+          element: 'CompanyCode'
+      },
+      useForValidation: true,
+      label: 'Select Material'
+  }]  
+  Bukrs;
+  @UI: { lineItem: [{ position: 90,label: 'Document No', importance: #HIGH }],
+  identification: [{ position: 90, label: 'Document No' }] }
+  Belnr;
+  @UI: { lineItem: [{ position: 100,label: 'Year', importance: #HIGH }],
+  identification: [{ position: 100, label: 'Year' }] }
+    @Consumption.valueHelpDefinition: [{
+      entity: {
+          name: 'I_FiscalYear',
+          element: 'FiscalYear'
+      },
+      useForValidation: true,
+      label: 'Select Material'
+  }] 
+  Gjahr;
+  @UI: { lineItem: [{ position: 110,label: 'Receiving Plant', importance: #HIGH }],
+  identification: [{ position: 110, label: 'Receiving Plant' }] }
+    @Consumption.valueHelpDefinition: [{
+      entity: {
+          name: 'I_PlantStdVH',
+          element: 'Plant'
+      },
+      useForValidation: true,
+      label: 'Select Material'
+  }] 
+  Rplant;
+  @UI: { lineItem: [{ position: 120,label: 'Security/Emp ID', importance: #HIGH }],
+  identification: [{ position: 120, label: 'Security/Emp ID' }] }
+  Sid;
+  @UI: { lineItem: [{ position: 130,label: 'Created Date', importance: #HIGH }],
+  identification: [{ position: 130, label: 'Created Date' }] }
+  Cdate;
+  @UI: { lineItem: [{ position: 140,label: 'Created Time', importance: #HIGH }],
+  identification: [{ position: 140, label: 'Created Time' }] }
+  Ctime;
+  @UI.hidden: true
+  Lastchangedat;
+  @UI.hidden: true
+  Locallastchangedat;
+  /* Associations */
+//  @UI.hidden: true
+//  CompanyCodeName;
+//   @UI.hidden: true
+//  PlantName;
+  @UI.selectionField: [{ element: '_gatein_i.Material', position: 80 }]
+  _gatein_i;
+
+}

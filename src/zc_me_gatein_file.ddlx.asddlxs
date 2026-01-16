@@ -1,0 +1,51 @@
+@Metadata.layer: #CORE
+@UI: { headerInfo: {
+typeName: 'Attachment',
+typeNamePlural: 'Attachments',
+title: { type: #STANDARD, value: 'Itemno' },
+         imageUrl: 'Attachment',
+         description: { type: #STANDARD, value: 'Itemno' } },
+         presentationVariant: [{
+         sortOrder: [{ by: 'Itemno', direction: #ASC }],
+         visualizations: [{type: #AS_LINEITEM}] }] }
+annotate entity ZC_GATEIN_FILE with
+{
+  @UI.facet: [   { id: 'GATEIN_FILE',
+                  purpose: #STANDARD,
+                  type: #IDENTIFICATION_REFERENCE,
+                  label: 'Attachments',
+                  position: 10 }]
+
+  @UI.hidden: true
+  Gateno;
+  @UI: { lineItem: [{ position: 10,label: 'Attach No', importance: #HIGH }],
+  identification: [{ position: 10, label: 'Attach No' }] }
+  Itemno;
+//  @UI: { lineItem: [{ position: 20,label: 'File Name', importance: #HIGH }],
+//  identification: [{ position: 20, label: 'File Name' }] }
+@UI.hidden: true
+  Filename;
+  @UI: { lineItem: [{ position: 20,label: 'Attachment', importance: #HIGH }],
+  identification: [{ position: 20, label: 'Attachment' }] }
+  Attachment;
+//  @UI: { lineItem: [{ position: 40,label: 'File Type', importance: #HIGH }],
+//  identification: [{ position: 40, label: 'File Type' }] }
+@UI.hidden: true
+  Mimetype;
+
+//  @UI: { lineItem: [{ position: 50,label: 'Created By', importance: #HIGH }],
+//  identification: [{ position: 50, label: 'Created By' }] }
+//  CreatedBy;
+//  @UI: { lineItem: [{ position: 60,label: 'Created At', importance: #HIGH }],
+//  identification: [{ position: 60, label: 'Created At' }] }
+//  CreatedAt;
+//  @UI: { lineItem: [{ position: 70,label: 'last changed by', importance: #HIGH }],
+//  identification: [{ position: 70, label: 'last changed by' }] }
+//  LastChangedBy;
+//  @UI: { lineItem: [{ position: 80,label: 'last chnaged at', importance: #HIGH }],
+//  identification: [{ position: 80, label: 'last changed at' }] }
+//  LastChangedAt;
+  /* Associations */
+  //  _gatein_h;
+
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Gate IN Service defination'
+define service ZSRV_GATEIN {
+  expose ZC_GATEIN_H    as GATEIN_H;
+  expose ZC_GATEIN_I    as GATEIN_I;
+  expose ZC_GATEIN_FILE as GATEIN_FILE;
+}

@@ -1,0 +1,36 @@
+@Metadata.layer: #CORE
+annotate entity ZC_GATEIN_I with
+{
+  @UI.facet: [   { id: 'GATEIN_ITEMDETAILS',
+                   purpose: #STANDARD,
+                   type: #IDENTIFICATION_REFERENCE,
+                   label: 'Gate IN Item Details',
+                   position: 10
+  } ]
+
+  @UI.hidden: true
+  GateNo;
+  @UI: { lineItem: [{ position: 10,label: 'Item No', importance: #HIGH }],
+  identification: [{ position: 10, label: 'Item No' }] }
+  ItemNo;
+  @UI: { lineItem: [{ position: 20,label: 'Material', importance: #HIGH }],
+  identification: [{ position: 20, label: 'Material' }] }
+  @Consumption.valueHelpDefinition: [{
+      entity: {
+          name: 'I_ProductStdVH',
+          element: 'Product'
+      },
+      useForValidation: true,
+      label: 'Select Material'
+  }]  
+  Material;
+  @UI: { lineItem: [{ position: 30,label: 'Quantity', importance: #HIGH }],
+  identification: [{ position: 30, label: 'Quantity' }] }
+  Menge;
+  @Consumption.valueHelpDefinition: [ { entity: { element: 'UnitOfMeasure' , name:'I_UnitOfMeasure'}}]
+  @UI.hidden: true
+  Meins;
+  /* Associations */
+  //   _gatein_h; element_name;
+
+}

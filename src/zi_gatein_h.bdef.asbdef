@@ -1,0 +1,108 @@
+unmanaged implementation in class zbp_i_gatein_h unique;
+strict;
+
+with draft;
+
+define behavior for ZI_GATEIN_H alias gatein_h
+draft table zgatein_d_h
+//late numbering
+early numbering
+lock master total etag Locallastchangedat
+authorization master ( instance )
+etag master Locallastchangedat
+{
+  create;
+  update;
+  delete;
+  association _gatein_i { create; with draft; }
+  association _gatein_file { create; with draft; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  field ( features : instance ) Lifnr, Name1;
+
+  action ( features : instance) GeneratePdf result[1] $self;
+
+  field ( readonly ) GateNo;
+  determination auto_fill on modify { field RefNo; }
+
+  side effects
+  {
+    field RefNo affects entity _gatein_i, field Lifnr, field Name1;
+    field Lifnr affects field Name1;
+    action GeneratePdf affects entity _gatein_file;
+  }
+  mapping for zgatein_h control zsc_gatein_h
+    {
+      GateNo             = gate_no;
+      Type               = type;
+      RefNo              = ref_no;
+      InvNo              = inv_no;
+      InvValue           = inv_value;
+      Lifnr              = lifnr;
+      Name1              = name1;
+      Bukrs              = bukrs;
+      Belnr              = belnr;
+      Gjahr              = gjahr;
+      Rplant             = rplant;
+      Sid                = sid;
+      Cdate              = cdate;
+      Ctime              = ctime;
+      Lastchangedat      = lastchangedat;
+      Locallastchangedat = locallastchangedat;
+    }
+}
+
+define behavior for ZI_GATEIN_I alias _gatein_i
+draft table zgatein_d_i
+//late numbering
+early numbering
+lock dependent by _gatein_h
+authorization dependent by _gatein_h
+etag dependent by _gatein_h
+{
+  update;
+  delete;
+  field ( readonly ) GateNo;
+  field ( readonly : update ) ItemNo;
+  association _gatein_h { with draft; }
+  mapping for zgatein_i control zsc_gatein_i
+    {
+      GateNo   = gate_no;
+      ItemNo   = item_no;
+      Material = material;
+      Menge    = menge;
+      Meins    = meins;
+    }
+}
+
+define behavior for ZI_GATEIN_FILE alias _gatein_file
+draft table zgatein_d_file
+early numbering
+lock dependent by _gatein_h
+authorization dependent by _gatein_h
+etag dependent by _gatein_h
+{
+  update;
+  delete;
+  field ( readonly ) GateNo;
+  field ( readonly : update ) ItemNo;
+  association _gatein_h { with draft; }
+  mapping for zgatein_file control zsc_gatein_file
+    {
+      Gateno        = gateno;
+      Attachment    = attachment;
+      CreatedAt     = created_at;
+      CreatedBy     = created_by;
+      Filename      = filename;
+      Itemno        = itemno;
+      LastChangedAt = last_changed_at;
+      LastChangedBy = last_changed_by;
+      Mimetype      = mimetype;
+    }
+
+}

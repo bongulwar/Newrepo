@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Gate IN Entry",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "PO Gate IN"
+  },
+  "ui5AppDetails": {
+    "appId": "gatein"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_B0A431E5EA19EA46BA88AF781A3E1F428FE4D3DC_TM",
+    "semanticObject": "gatein",
+    "action": "maintain",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_B0A431E5EA19EA46BA88AF781A3E1F428FE4D3DC_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "PO Gate IN",
+        "subtitle": "Gate Entry"
+      }
+    }
+  ]
+}

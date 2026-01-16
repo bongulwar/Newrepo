@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service defination for PDF'
+define service ZSRV_GATEIN_DEF {
+  expose ZI_GATEIN_H_F;
+  expose ZI_GATEIN_I_F;
+}
